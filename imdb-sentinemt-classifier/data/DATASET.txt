@@ -1,0 +1,21 @@
+Dataset: IMDB Dataset of 50K Movie Reviews
+Source: Kaggle - https://www.kaggle.com/datasets/lakshmi25npathi/imdb-dataset-of-50k-movie-reviews
+
+This file (IMDB Dataset.csv, ~65MB) is not included in the repo (too large for GitHub without Git LFS).
+
+How to download:
+
+Option 1 - via browser:
+1. Go to the link above (requires a Kaggle account)
+2. Click "Download" (downloads archive.zip)
+3. Unzip it and place "IMDB Dataset.csv" into this folder (data/)
+
+Option 2 - via Kaggle API:
+1. pip install kaggle
+2. Generate an API token at kaggle.com -> Account -> Create New API Token (downloads kaggle.json)
+3. Place kaggle.json at %USERPROFILE%\.kaggle\kaggle.json
+4. kaggle datasets download -d lakshmi25npathi/imdb-dataset-of-50k-movie-reviews -p data --unzip
+
+After downloading, this folder should contain: data/IMDB Dataset.csv
+Columns: review (review text), sentiment (positive/negative)
+Size: 50000 rows (418 duplicates removed in etl.py)
