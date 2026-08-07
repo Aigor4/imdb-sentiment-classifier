@@ -1,10 +1,10 @@
 
 from etl import prepare_data
 from collections import Counter
-from sklearn.externals.array_api_compat import torch
+import torch
 X_train, X_test, y_train, y_test = prepare_data("../data/IMDB Dataset.csv")
 
-max_len = int(X_train.str.split().str.len().quantile([0.9,0.95,0.99]))
+max_len = int(X_train.str.split().str.len().quantile(0.95))
 splited = X_train.str.split()
 
 word_list = []
@@ -23,11 +23,14 @@ for word, count in word_counts.most_common():
 vocab = {"<PAD>": 0, "<UNK>": 1}
 for i, (word, count) in enumerate(filtered, start=2):
     vocab[word] = i
+
+##debug##
 review = X_train.iloc[0].split()
 indices = [vocab.get(word, vocab["<UNK>"]) for word in review]
 print(indices)
 print(len(review), len(indices))
 print(vocab.get("asdfqwerty", vocab["<UNK>"]))
+#########
 
 class IMDBDataset(torch.utils.data.Dataset):
     def __init__(self, X_train, y_train, vocab, max_len):
@@ -37,8 +40,8 @@ class IMDBDataset(torch.utils.data.Dataset):
         self.max_len = max_len
     def __len__(self):
         return len(self.X_train)
-    def __getitem__(self, idx, vocab):
-        text = self.X_train.iloc[idx]
+    def __getitem__(self, index):
+        text = self.X_train.iloc[index]
         words = text.split()
         indices = []
         for word in words:
@@ -50,8 +53,5 @@ class IMDBDataset(torch.utils.data.Dataset):
             pad_len = self.max_len - len(indices)
             indices = indices + [0] * pad_len
 
-        label = self.y_train.iloc[idx]
-
-
-
-
+        label = self.y_train.iloc[index]
+        return torch.tensor(indices, dtype=torch.long), torch.tensor(label, dtype=torch.float)
