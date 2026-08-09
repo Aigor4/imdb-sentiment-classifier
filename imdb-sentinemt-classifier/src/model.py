@@ -6,3 +6,10 @@ class SentimentModel(nn.Module):
         self.embedding = nn.Embedding(vocab_size, embedding_dim)
         self.gru = nn.GRU(embedding_dim, hidden_dim, batch_first=True)
         self.fc = nn.Linear(hidden_dim, 1)
+    def forward(self, x):
+        embedded = self.embedding(x)
+        output, hidden = self.gru(embedded)
+        hidden = hidden.squeeze(0)
+        out = self.fc(hidden)
+        out = torch.sigmoid(out)
+        return out
