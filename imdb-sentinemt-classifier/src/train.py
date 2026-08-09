@@ -2,7 +2,7 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 from model import SentimentModel
-from dataset import vocab
+from dataset import vocab, max_len
 from dataloader import train_loader
 import pickle as pkl
 
@@ -25,6 +25,7 @@ for epoch in range(num_epochs):
     print(total_loss/len(train_loader)) ##mean for epoch
 
 torch.save(model.state_dict(), "../models/model.pt")
+data_to_save = {"vocab": vocab, "max_len": max_len}
 with open('../models/vocab.pkl', 'wb') as f:
-    pkl.dump(vocab, f)
+    pkl.dump(data_to_save, f)
 
