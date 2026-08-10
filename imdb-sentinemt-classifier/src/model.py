@@ -12,4 +12,5 @@ class SentimentModel(nn.Module):
         hidden = hidden.squeeze(0)
         out = self.fc(hidden)
         out = torch.sigmoid(out)
+        out = out.squeeze(1)
         return out
