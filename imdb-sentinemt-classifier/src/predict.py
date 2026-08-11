@@ -27,7 +27,7 @@ def predict(text):
         if output >= 0.5:
             return "positive", output.item()
         else:
-            return "negative", output.item()
+            return "negative", 1 - output.item()
 if __name__ == "__main__":
     text = input("Enter a review: ")
     print(predict(text))
